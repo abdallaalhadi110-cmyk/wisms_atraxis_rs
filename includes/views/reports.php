@@ -4,7 +4,9 @@
           <div>
             <h1 style="font-size:24px;font-weight:800;margin:0;">Reports</h1>
           </div>
+          <?php if (isAdminUser($authUser ?? null)): ?>
           <button type="button" class="btn-pink" onclick="exportReport()">Export CSV Report</button>
+          <?php endif; ?>
         </div>
 
         <div class="row g-3">

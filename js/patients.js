@@ -51,57 +51,58 @@ function hasActivePatientFilters() {
   return Boolean(currentQuery.trim() || currentStatusFilter || currentProgramFilter);
 }
 
+function togglePatientsFilters() {
+  const row = document.getElementById('patientsKeywordChips');
+  const btn = document.getElementById('btnTogglePatientsFilters');
+  if (!row || !btn) return;
+  const isHidden = row.classList.contains('d-none');
+  row.classList.toggle('d-none', !isHidden);
+  row.classList.toggle('d-flex', isHidden);
+  btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+}
+
 function renderAllTables() {
   const filtered = getFilteredPatients();
-  const dashList = hasActivePatientFilters() ? filtered : filtered.slice(0, 8);
+  const dashList = hasActivePatientFilters() ? filtered : filtered.slice(0, 5);
 
   const dashBody = document.getElementById('dashPatientRows');
   if (dashBody) {
-    dashBody.innerHTML = dashList.map(p => `
-      <tr>
+    dashBody.innerHTML = dashList.map(p => {
+      const pidEsc = escapeHtml(p.id);
+      return `
+      <tr class="dv-patient-row" onclick="openPreviewPatientModal('${pidEsc}')">
         <td>
-          <div class="d-flex align-items-center gap-2">
-            <div class="dv-avatar" style="width:32px;height:32px;font-size:11px;">${renderAvatarInner(p)}</div>
-            <div>
-              <div class="fw-bold">${escapeHtml(p.name)}</div>
-              <div class="text-muted" style="font-size:11px;">${escapeHtml(p.id)}</div>
-            </div>
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <div class="dv-avatar" style="width:32px;height:32px;font-size:11px;flex-shrink:0;">${renderAvatarInner(p)}</div>
+            <span class="fw-bold text-truncate">${escapeHtml(p.name)}</span>
           </div>
         </td>
-        <td>${escapeHtml(p.program || 'Unspecified')}</td>
-        <td><span class="dv-badge ${riskBadgeClass(p.risk)}">${escapeHtml(p.risk || 'Medium')}</span></td>
-        <td>${escapeHtml(p.lastVisit || 'Today')}</td>
-        <td><span class="dv-badge ${statusBadgeClass(p.status)}">${escapeHtml(p.status || 'Active')}</span></td>
-        <td class="text-end">
-          <button type="button" class="btn-outline-dv btn-sm" onclick="selectPatient('${escapeHtml(p.id)}', true)">Open</button>
+        <td class="text-nowrap"><span class="dv-badge ${statusBadgeClass(p.status)}">${escapeHtml(p.status || 'Active')}</span></td>
+        <td class="text-end text-nowrap">
+          <button type="button" class="btn-outline-dv btn-sm" onclick="event.stopPropagation();openPreviewPatientModal('${pidEsc}')">View</button>
         </td>
-      </tr>
-    `).join('') || '<tr><td colspan="6" class="text-center text-muted py-4">No matching patient records</td></tr>';
+      </tr>`;
+    }).join('') || '<tr><td colspan="3" class="text-center text-muted py-4">No matching patient records</td></tr>';
   }
 
   const fullBody = document.getElementById('fullPatientRows');
   if (fullBody) {
-    fullBody.innerHTML = filtered.map(p => `
-      <tr class="${p.id === selectedPatientId ? 'table-active' : ''}">
+    fullBody.innerHTML = filtered.map(p => {
+      const pidEsc = escapeHtml(p.id);
+      return `
+      <tr class="dv-patient-row${p.id === selectedPatientId ? ' table-active' : ''}" onclick="openPreviewPatientModal('${pidEsc}')">
         <td>
-          <div class="d-flex align-items-center gap-2">
-            <div class="dv-avatar" style="width:32px;height:32px;font-size:11px;">${renderAvatarInner(p)}</div>
-            <div>
-              <div class="fw-bold">${escapeHtml(p.name)}</div>
-              <div class="text-muted" style="font-size:11px;">${escapeHtml(p.diagnosis || 'Unspecified')}</div>
-            </div>
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <div class="dv-avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0;">${renderAvatarInner(p)}</div>
+            <span class="fw-bold text-truncate">${escapeHtml(p.name)}</span>
           </div>
         </td>
-        <td><span class="badge text-bg-light border">${escapeHtml(p.id)}</span></td>
-        <td>${escapeHtml(p.program || 'Unspecified')}</td>
-        <td>${escapeHtml(p.lastVisit || 'Today')}</td>
-        <td><span class="dv-badge ${statusBadgeClass(p.status)}">${escapeHtml(p.status || 'Active')}</span></td>
+        <td class="text-nowrap"><span class="dv-badge ${statusBadgeClass(p.status)}">${escapeHtml(p.status || 'Active')}</span></td>
         <td class="text-end text-nowrap">
-          <button type="button" class="btn-outline-dv btn-sm me-1" onclick="selectPatient('${escapeHtml(p.id)}', false)">Select</button>
-          <button type="button" class="btn-outline-dv btn-sm" onclick="openPreviewPatientModal('${escapeHtml(p.id)}')">View</button>
+          <button type="button" class="btn-outline-dv btn-sm" onclick="event.stopPropagation();openPreviewPatientModal('${pidEsc}')">View</button>
         </td>
-      </tr>
-    `).join('') || '<tr><td colspan="6" class="text-center text-muted py-4">No matching patient records</td></tr>';
+      </tr>`;
+    }).join('') || '<tr><td colspan="3" class="text-center text-muted py-4">No matching patient records</td></tr>';
   }
 
   updateDashboardMetrics();
@@ -118,10 +119,10 @@ function getGlobalSearchMatches(rawQuery) {
     const st = typeof getTreatmentStatus === 'function' ? getTreatmentStatus(tp).label : '';
     return matchesSearchQuery([tp.id, tp.patientId, tp.patientName, tp.program, tp.goals, tp.interventions, tp.startDate, tp.reviewDate, st], q);
   });
-  const fields = patientFields.filter(f => {
+  const fields = canDo('manageFields') ? patientFields.filter(f => {
     const secTitle = (FIELD_SECTIONS.find(s => s.id === f.section) || {}).title || '';
     return matchesSearchQuery([f.key, f.label, f.type, secTitle, f.placeholder, ...(f.options || [])], q);
-  });
+  }) : [];
   return { patients, appointments, plans, fields };
 }
 
@@ -304,6 +305,10 @@ function selectPatient(pid, navigateToRecords) {
   const p = sakinaPatients.find(x => x.id === pid);
   if (navigateToRecords) switchView('patients');
 
+  const setTxt = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
   const mount = document.getElementById('detailedRecordFormMount');
   const badge = document.getElementById('detailedRecordBadge');
   const emptyNote = document.getElementById('detailedRecordEmptyNote');
@@ -313,17 +318,15 @@ function selectPatient(pid, navigateToRecords) {
     editingAttachmentState = { key: '', value: '' };
     if (pendingUploadDraft && pendingUploadDraft.pid) clearPendingUploadDraft();
     selectedPatientId = '';
-    document.getElementById('detailAvatar').textContent = '-';
-    document.getElementById('detailName').textContent = 'No patient selected';
-    document.getElementById('detailFileNo').textContent = 'File No. -';
-    document.getElementById('detailProgram').textContent = '-';
-    document.getElementById('detailRisk').textContent = '-';
-    document.getElementById('detailClinician').textContent = '-';
-    const regEl = document.getElementById('detailRegistered');
-    if (regEl) regEl.textContent = '-';
-    const attEl = document.getElementById('detailAttachmentsCount');
-    if (attEl) attEl.textContent = '-';
-    document.getElementById('detailNextSession').textContent = '-';
+    setTxt('detailAvatar', '-');
+    setTxt('detailName', 'No patient selected');
+    setTxt('detailFileNo', 'File No. -');
+    setTxt('detailProgram', '-');
+    setTxt('detailRisk', '-');
+    setTxt('detailClinician', '-');
+    setTxt('detailRegistered', '-');
+    setTxt('detailAttachmentsCount', '-');
+    setTxt('detailNextSession', '-');
     if (badge) badge.textContent = 'No patient selected';
     if (emptyNote) emptyNote.style.display = 'block';
     if (saveBtn) saveBtn.style.display = 'none';
@@ -339,20 +342,17 @@ function selectPatient(pid, navigateToRecords) {
   selectedPatientId = pid;
   persistAll();
 
-  document.getElementById('detailAvatar').innerHTML = renderAvatarInner(p);
-  document.getElementById('detailName').textContent = p.name;
-  document.getElementById('detailFileNo').textContent = 'File No. ' + p.id;
-  document.getElementById('detailProgram').textContent = p.program || 'Unspecified';
-  document.getElementById('detailRisk').textContent = p.risk || 'Medium';
-  document.getElementById('detailClinician').textContent = 'Dr. Layan Ahmed';
-  const regEl = document.getElementById('detailRegistered');
-  if (regEl) regEl.textContent = p.createdAt || 'Today';
-  const attEl = document.getElementById('detailAttachmentsCount');
-  if (attEl) {
-    const cnt = getPatientFiles(p.id).length;
-    attEl.textContent = cnt === 1 ? '1 file' : cnt + ' files';
-  }
-  document.getElementById('detailNextSession').textContent = p.nextAppointment || 'Upcoming follow-up';
+  const av = document.getElementById('detailAvatar');
+  if (av) av.innerHTML = renderAvatarInner(p);
+  setTxt('detailName', p.name);
+  setTxt('detailFileNo', 'File No. ' + p.id);
+  setTxt('detailProgram', p.program || 'Unspecified');
+  setTxt('detailRisk', p.risk || 'Medium');
+  setTxt('detailClinician', window.activeClinicianName || 'Admin');
+  setTxt('detailRegistered', p.createdAt || 'Today');
+  const cnt = getPatientFiles(p.id).length;
+  setTxt('detailAttachmentsCount', cnt === 1 ? '1 file' : cnt + ' files');
+  setTxt('detailNextSession', p.nextAppointment || 'Upcoming follow-up');
 
   if (badge) badge.textContent = p.name + ' (' + p.id + ')';
   if (emptyNote) emptyNote.style.display = 'none';
@@ -361,6 +361,9 @@ function selectPatient(pid, navigateToRecords) {
 
   renderAuditList(pid);
   renderAllTables();
+  if (navigateToRecords) {
+    openPreviewPatientModal(pid);
+  }
 }
 
 async function saveDetailedRecord() {
@@ -374,23 +377,33 @@ async function saveDetailedRecord() {
   showToast('Medical record saved for ' + updates.name);
 }
 
-function renderAuditList(pid) {
-  const wrap = document.getElementById('patientAuditList');
-  if (!wrap) return;
+function buildAuditRowsHtml(pid) {
   const logs = sakinaAudit[pid] || [];
   if (!logs.length) {
-    wrap.innerHTML = '<div class="text-muted">No edits recorded yet</div>';
-    return;
+    return '<div class="text-muted small py-2">No edits recorded yet</div>';
   }
-  wrap.innerHTML = logs.slice(0, 12).map(x => `
-    <div class="d-flex justify-content-between align-items-center p-2 mb-2 rounded-3" style="background:var(--dv-bg);border:1px solid var(--dv-border);">
-      <div>
+  return logs.slice(0, 20).map(x => `
+    <div class="d-flex justify-content-between align-items-center gap-2 p-2 mb-2 rounded-3" style="background:var(--dv-bg);border:1px solid var(--dv-border);">
+      <div class="min-w-0">
         <div class="fw-bold small">${escapeHtml(x.action)}</div>
-        <div class="text-muted" style="font-size:11.5px;">${escapeHtml(x.detail)} - ${escapeHtml(x.user)}</div>
+        <div class="text-muted text-truncate" style="font-size:11.5px;">${escapeHtml(x.detail)} - ${escapeHtml(x.user)}</div>
       </div>
-      <span class="badge text-bg-light border">${escapeHtml(x.at)}</span>
+      <span class="badge text-bg-light border flex-shrink-0">${escapeHtml(x.at)}</span>
     </div>
   `).join('');
+}
+
+function renderAuditList(pid) {
+  const html = buildAuditRowsHtml(pid);
+  const wrap = document.getElementById('patientAuditList');
+  if (wrap) wrap.innerHTML = html;
+
+  const modalAudit = document.getElementById('patientPreview_auditMount');
+  if (modalAudit && modalAudit.getAttribute('data-pid') === pid) {
+    modalAudit.innerHTML = html;
+    const tabCnt = document.getElementById('patientPreview_auditTabCount');
+    if (tabCnt) tabCnt.textContent = String((sakinaAudit[pid] || []).length);
+  }
 }
 
 function revokeUploadDraftPreviews(draft) {
@@ -511,18 +524,16 @@ async function submitPendingUploadDraft() {
     : [];
   for (const item of items) {
     const cleanName = sanitizeDraftFileName(item.name);
+    const shouldReplace = category === 'photo' && previousPhotoIds.length > 0;
     let res = null;
     try {
-      res = await dbUploadPatientFile(pid, item.file, category, cleanName);
+      res = await dbUploadPatientFile(pid, item.file, category, cleanName, shouldReplace);
     } catch (err) {
       res = { ok: false, error: err?.message || ('Failed to upload ' + cleanName) };
     }
     if (res && res.ok) {
       uploaded++;
-      if (category === 'photo' && previousPhotoIds.length) {
-        for (const oldId of previousPhotoIds) {
-          await dbDeletePatientFile(pid, oldId);
-        }
+      if (shouldReplace) {
         addAudit(pid, 'Replace Photo', res.file?.name || cleanName);
       } else {
         addAudit(pid, category === 'photo' ? 'Upload Photo' : 'Upload Document', res.file?.name || cleanName);
@@ -655,32 +666,19 @@ function refreshAttachmentMounts(pid) {
     if (!mount) return;
     if (prefix === 'newPt' && pid) return;
     if (prefix !== 'newPt' && pid !== selectedPatientId && prefix === 'detailRec') return;
-    const html = buildPatientAttachmentsHtml(p || {}, prefix, !pid && prefix !== 'newPt');
-    mount.outerHTML = html;
+    mount.outerHTML = buildPatientAttachmentsHtml(p || {}, prefix, !pid && prefix !== 'newPt');
   });
-  const previewDraftMount = document.getElementById('patientPreview_uploadDraftMount');
-  if (previewDraftMount) {
-    const previewPid = previewDraftMount.getAttribute('data-pid') || '';
-    if (previewPid === pid) {
-      previewDraftMount.innerHTML = buildPendingUploadDraftHtml(pid, 'patientPreview');
-    }
+
+  const previewWrap = document.getElementById('patientPreview_attachmentsWrap');
+  if (previewWrap && (previewWrap.getAttribute('data-pid') || '') === pid) {
+    previewWrap.innerHTML = buildPatientAttachmentsHtml(p || {}, 'patientPreview', false);
+    const filesCnt = getPatientFiles(pid).length;
+    const filesTabCnt = document.getElementById('patientPreview_filesTabCount');
+    if (filesTabCnt) filesTabCnt.textContent = String(filesCnt);
+    const avEl = document.getElementById('patientPreview_avatar');
+    if (avEl && p) avEl.innerHTML = renderAvatarInner(p);
   }
-  const previewListMount = document.getElementById('patientPreview_attachmentsListMount');
-  if (previewListMount) {
-    const previewPid = previewListMount.getAttribute('data-pid') || '';
-    if (previewPid === pid) {
-      previewListMount.innerHTML = buildSavedAttachmentRowsHtml(pid, 'patientPreview');
-      const sumEl = document.getElementById('patientPreview_attachmentsSummary');
-      if (sumEl) sumEl.textContent = `Patient Photo & Documents (${getPatientFiles(pid).length})`;
-      const avEl = document.getElementById('patientPreview_avatar');
-      if (avEl && p) avEl.innerHTML = renderAvatarInner(p);
-      const pBtn = document.getElementById('patientPreview_photoBtn');
-      if (pBtn) {
-        const hasP = Boolean(getPatientPhoto(pid));
-        pBtn.innerHTML = `<i class="bi bi-camera me-1" aria-hidden="true"></i>${hasP ? 'Change Photo' : 'Add Photo'}`;
-      }
-    }
-  }
+
   if (pid && pid === selectedPatientId) {
     const av = document.getElementById('detailAvatar');
     if (av && p) av.innerHTML = renderAvatarInner(p);
@@ -723,6 +721,10 @@ async function onPatientFilePicked(pid, category, inputEl, prefix) {
 }
 
 async function removePatientAttachment(pid, fileId, prefix) {
+  if (!canDo('deleteFiles')) {
+    showToast('Admin permission required');
+    return;
+  }
   if (!confirm('Delete this file from the database?')) return;
   const target = getPatientFiles(pid).find(f => Number(f.id) === Number(fileId));
   const res = await dbDeletePatientFile(pid, fileId);
@@ -810,9 +812,35 @@ async function submitNewPatient() {
   showToast('Patient added: ' + pt.name + ' (' + pt.id + ')');
 }
 
-function openPreviewPatientModal(pid) {
+function switchPreviewTab(tab) {
+  ['details', 'files', 'audit'].forEach(key => {
+    const panel = document.getElementById('patientPreview_panel_' + key);
+    const btn = document.getElementById('patientPreview_tab_' + key);
+    const isActive = key === tab;
+    if (panel) panel.classList.toggle('d-none', !isActive);
+    if (btn) {
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    }
+  });
+}
+
+async function confirmPreviewDelete(pid) {
+  hideModal();
+  await deletePatient(pid);
+}
+
+function openPreviewPatientModal(pid, initialTab = 'details') {
   const p = sakinaPatients.find(x => x.id === pid);
   if (!p) { showToast('Select a patient first'); return; }
+  if (selectedPatientId !== pid) {
+    editingAttachmentState = { key: '', value: '' };
+    if (pendingUploadDraft && pendingUploadDraft.pid !== pid) clearPendingUploadDraft();
+    selectedPatientId = pid;
+    persistAll();
+    renderAllTables();
+  }
+  const pidEsc = escapeHtml(p.id);
   const logs = sakinaAudit[p.id] || [];
   const files = getPatientFiles(p.id);
   const rows = patientFields.map(f => `
@@ -822,55 +850,53 @@ function openPreviewPatientModal(pid) {
     </tr>
   `).join('');
 
-  const filesHtml = buildSavedAttachmentRowsHtml(p.id, 'patientPreview');
-
-  const hasPreviewPhoto = Boolean(getPatientPhoto(p.id));
   const body = `
-    <div class="d-flex align-items-center gap-3 mb-3 p-3 rounded-3" style="background:var(--dv-bg);border:1px solid var(--dv-border);">
-      <div class="dv-avatar dv-preview-avatar" id="patientPreview_avatar">${renderAvatarInner(p)}</div>
-      <div class="min-w-0">
-        <div class="fw-bold fs-6 text-truncate">${escapeHtml(p.name)}</div>
-        <div class="small text-muted">${escapeHtml(p.id)} &bull; Registered ${escapeHtml(p.createdAt || 'Today')}</div>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 p-3 rounded-3" style="background:var(--dv-bg);border:1px solid var(--dv-border);">
+      <div class="d-flex align-items-center gap-3 min-w-0">
+        <div class="dv-avatar dv-preview-avatar" id="patientPreview_avatar">${renderAvatarInner(p)}</div>
+        <div class="min-w-0">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="fw-bold fs-5 text-truncate">${escapeHtml(p.name)}</span>
+            <span class="dv-badge ${statusBadgeClass(p.status)}">${escapeHtml(p.status || 'Active')}</span>
+          </div>
+          <div class="small text-muted mt-1">${pidEsc} &bull; ${escapeHtml(p.program || 'Unspecified')} &bull; Registered ${escapeHtml(p.createdAt || 'Today')}</div>
+        </div>
       </div>
     </div>
-    <table class="table table-sm dv-table mb-3">
-      <tbody>
-        <tr><td class="text-muted fw-semibold">File Number</td><td><span class="badge text-bg-light border">${escapeHtml(p.id)}</span></td></tr>
-        <tr><td class="text-muted fw-semibold">Registered Date</td><td>${escapeHtml(p.createdAt || 'Today')}</td></tr>
-        <tr><td class="text-muted fw-semibold">Status</td><td><span class="dv-badge ${statusBadgeClass(p.status)}">${escapeHtml(p.status || 'Active')}</span></td></tr>
-        ${rows}
-      </tbody>
-    </table>
-    <div class="dv-accordion">
-      <details open>
-        <summary id="patientPreview_attachmentsSummary">Patient Photo &amp; Documents (${files.length})</summary>
-        <div class="dv-acc-body">
-          <input type="file" id="previewPatientPhotoInput" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif" onchange="onPatientFilePicked('${escapeHtml(p.id)}', 'photo', this, 'patientPreview')" />
-          <div class="d-flex justify-content-end">
-            <button type="button" id="patientPreview_photoBtn" class="btn-outline-dv btn-sm" onclick="document.getElementById('previewPatientPhotoInput').click()"><i class="bi bi-camera me-1" aria-hidden="true"></i>${hasPreviewPhoto ? 'Change Photo' : 'Add Photo'}</button>
-          </div>
-          <div id="patientPreview_uploadDraftMount" data-pid="${escapeHtml(p.id)}">${buildPendingUploadDraftHtml(p.id, 'patientPreview')}</div>
-          <div id="patientPreview_attachmentsListMount" data-pid="${escapeHtml(p.id)}">${filesHtml}</div>
-        </div>
-      </details>
-      <details>
-        <summary>Previous Edits (${logs.length})</summary>
-        <div class="dv-acc-body">
-          ${logs.length ? logs.map(x => `
-            <div class="d-flex justify-content-between small py-1 border-bottom">
-              <span><strong>${escapeHtml(x.action)}</strong>: ${escapeHtml(x.detail)}</span>
-              <span class="text-muted">${escapeHtml(x.at)}</span>
-            </div>
-          `).join('') : '<div class="small text-muted">No edits recorded yet</div>'}
-        </div>
-      </details>
+
+    <div class="dv-preview-tabs mb-3" role="tablist" aria-label="Patient record sections">
+      <button type="button" id="patientPreview_tab_details" class="dv-preview-tab${initialTab === 'details' ? ' active' : ''}" role="tab" aria-selected="${initialTab === 'details' ? 'true' : 'false'}" onclick="switchPreviewTab('details')">Details</button>
+      <button type="button" id="patientPreview_tab_files" class="dv-preview-tab${initialTab === 'files' ? ' active' : ''}" role="tab" aria-selected="${initialTab === 'files' ? 'true' : 'false'}" onclick="switchPreviewTab('files')">Files (<span id="patientPreview_filesTabCount">${files.length}</span>)</button>
+      <button type="button" id="patientPreview_tab_audit" class="dv-preview-tab${initialTab === 'audit' ? ' active' : ''}" role="tab" aria-selected="${initialTab === 'audit' ? 'true' : 'false'}" onclick="switchPreviewTab('audit')">Edit Log (<span id="patientPreview_auditTabCount">${logs.length}</span>)</button>
+    </div>
+
+    <div id="patientPreview_panel_details"${initialTab === 'details' ? '' : ' class="d-none"'}>
+      <div class="table-responsive">
+        <table class="table table-sm dv-table mb-0">
+          <tbody>
+            <tr><td class="text-muted fw-semibold">File Number</td><td><span class="dv-file-id-inline">${pidEsc}</span></td></tr>
+            <tr><td class="text-muted fw-semibold">Registered Date</td><td>${escapeHtml(p.createdAt || 'Today')}</td></tr>
+            <tr><td class="text-muted fw-semibold">Status</td><td><span class="dv-badge ${statusBadgeClass(p.status)}">${escapeHtml(p.status || 'Active')}</span></td></tr>
+            ${rows}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="patientPreview_panel_files"${initialTab === 'files' ? '' : ' class="d-none"'}>
+      <div id="patientPreview_attachmentsWrap" data-pid="${pidEsc}">${buildPatientAttachmentsHtml(p, 'patientPreview', false)}</div>
+    </div>
+
+    <div id="patientPreview_panel_audit"${initialTab === 'audit' ? '' : ' class="d-none"'}>
+      <div id="patientPreview_auditMount" data-pid="${pidEsc}">${buildAuditRowsHtml(p.id)}</div>
     </div>
   `;
   const footer = `
     <button type="button" class="btn-outline-dv" data-bs-dismiss="modal">Close</button>
-    <button type="button" class="btn-pink" onclick="openEditPatientModal('${escapeHtml(p.id)}')">Edit Patient Data</button>
+    ${canDo('deletePatients') ? `<button type="button" class="btn-danger-dv" onclick="confirmPreviewDelete('${pidEsc}')">Delete</button>` : ''}
+    <button type="button" class="btn-pink" onclick="openEditPatientModal('${pidEsc}')">Edit</button>
   `;
-  openModal('Patient File Preview', body, footer);
+  openModal('Patient Details', body, footer);
 }
 
 function openEditPatientModal(pid) {
@@ -913,14 +939,23 @@ async function submitEditPatient(pid) {
   hideModal();
   selectPatient(pid, false);
   renderAllTables();
+  openPreviewPatientModal(pid, 'details');
   showToast('Patient changes saved');
 }
 
 async function deletePatient(pid) {
+  if (!canDo('deletePatients')) {
+    showToast('Admin permission required');
+    return;
+  }
   const p = sakinaPatients.find(x => x.id === pid);
   if (!p) { showToast('No patient selected'); return; }
   if (!confirm('Confirm discharge / deletion of record for ' + p.name + '?')) return;
-  await dbDeletePatient(pid);
+  const res = await dbDeletePatient(pid);
+  if (res && res.ok === false) {
+    showToast(res.error || 'Could not delete patient');
+    return;
+  }
   recordFlowPoint('remove');
   selectedPatientId = sakinaPatients[0]?.id || '';
   selectPatient(selectedPatientId, false);
@@ -955,7 +990,7 @@ function simulateDischarge() {
   `;
   const footer = `
     <button type="button" class="btn-outline-dv" data-bs-dismiss="modal">Cancel</button>
-    <button type="button" class="btn-danger-dv" onclick="confirmDischargeDelete()">Delete Record</button>
+    ${canDo('deletePatients') ? '<button type="button" class="btn-danger-dv" onclick="confirmDischargeDelete()">Delete Record</button>' : ''}
     <button type="button" class="btn-save-dv" onclick="confirmDischargeMarkCompleted()">Mark Completed</button>
   `;
   openModal('Discharge Patient', body, footer);

@@ -31,7 +31,7 @@ function openAppointmentModal() {
       </div>
       <div class="col-12 col-md-6">
         <label class="form-label small fw-semibold">Provider</label>
-        <input type="text" id="aptProvider" class="form-control form-control-sm" value="Dr. Layan Ahmed" />
+        <input type="text" id="aptProvider" class="form-control form-control-sm" value="${escapeHtml(window.activeClinicianName || 'Admin')}" />
       </div>
       <div class="col-12 col-md-6">
         <label class="form-label small fw-semibold">Appointment Status</label>
@@ -143,7 +143,7 @@ function renderAppointments() {
         <div class="d-flex align-items-center gap-2">
           <span class="dv-badge ${appointmentBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
           ${canComplete ? `<button type="button" class="btn-outline-dv btn-sm py-1 px-2" onclick="markAppointmentCompleted('${escapeHtml(a.id)}')" title="Mark Completed"><i class="bi bi-check2" aria-hidden="true"></i></button>` : ''}
-          <button type="button" class="btn-danger-dv btn-sm py-1 px-2" onclick="deleteAppointment('${escapeHtml(a.id)}')" title="Delete Appointment">x</button>
+          ${canDo('deleteAppointments') ? `<button type="button" class="btn-danger-dv btn-sm py-1 px-2" onclick="deleteAppointment('${escapeHtml(a.id)}')" title="Delete Appointment">x</button>` : ''}
         </div>
       </div>`;
     }).join('');
@@ -175,6 +175,10 @@ function renderAppointments() {
 }
 
 function deleteAppointment(aid) {
+  if (!canDo('deleteAppointments')) {
+    showToast('Admin permission required');
+    return;
+  }
   if (!confirm('Delete this appointment?')) return;
   sakinaAppointments = sakinaAppointments.filter(x => x.id !== aid);
   if (typeof dbDeleteAppointment === 'function') dbDeleteAppointment(aid);
@@ -197,9 +201,9 @@ function clampProgress(val) {
 
 function getTreatmentStatus(tp, todayStr = toLocalDateStr()) {
   const progress = clampProgress(tp.progress);
-  if (progress >= 100) return { label: 'Completed', badge: 'dv-badge-complete', color: '#10b981' };
-  if (tp.reviewDate && tp.reviewDate <= todayStr) return { label: 'Needs Review', badge: 'dv-badge-followup', color: '#f59e0b' };
-  return { label: 'Active', badge: 'dv-badge-stable', color: 'var(--dv-pink)' };
+  if (progress >= 100) return { label: 'Completed', badge: 'dv-badge-complete', color: '#1d4ed8' };
+  if (tp.reviewDate && tp.reviewDate <= todayStr) return { label: 'Needs Review', badge: 'dv-badge-followup', color: '#991b1b' };
+  return { label: 'Active', badge: 'dv-badge-active', color: '#ea580c' };
 }
 
 function openTreatmentModal(editId = '') {
@@ -331,6 +335,10 @@ async function quickAdjustTreatmentProgress(tid, delta) {
 }
 
 async function deleteTreatmentPlan(tid) {
+  if (!canDo('deleteTreatments')) {
+    showToast('Admin permission required');
+    return;
+  }
   const tp = sakinaTreatmentPlans.find(x => x.id === tid);
   if (!tp) return;
   if (!confirm('Delete treatment plan for ' + tp.patientName + ' (' + tp.program + ')?')) return;
@@ -412,7 +420,7 @@ function renderTreatmentPlans() {
             <span class="fw-bold small me-2">${progress}%</span>
             <button type="button" class="btn-outline-dv btn-sm py-1 px-2" onclick="quickAdjustTreatmentProgress('${tidEsc}', 10)"${progress >= 100 ? ' disabled' : ''} title="Increase progress by 10%">+10%</button>
             <button type="button" class="btn-outline-dv btn-sm py-1 px-2" onclick="openTreatmentModal('${tidEsc}')">Edit</button>
-            <button type="button" class="btn-danger-dv btn-sm py-1 px-2" onclick="deleteTreatmentPlan('${tidEsc}')">Delete</button>
+            ${canDo('deleteTreatments') ? `<button type="button" class="btn-danger-dv btn-sm py-1 px-2" onclick="deleteTreatmentPlan('${tidEsc}')">Delete</button>` : ''}
           </div>
         </div>
         <div class="dv-progress"><div class="dv-progress-fill" style="width:${progress}%;background:${st.color};"></div></div>

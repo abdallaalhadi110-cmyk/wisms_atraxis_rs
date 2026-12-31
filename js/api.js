@@ -35,6 +35,10 @@ async function dbReady() {
             DB_MODE = 'mysql';
             if (j.user && j.user.full_name) {
               window.activeClinicianName = j.user.full_name;
+              window.activeUserRole = j.user.role || window.activeUserRole || 'Doctor';
+            }
+            if (j.permissions && typeof j.permissions === 'object') {
+              window.userPermissions = j.permissions;
             }
           }
         }
@@ -134,13 +138,16 @@ async function dbDeletePatient(pid) {
   persistAll();
 }
 
-async function dbUploadPatientFile(pid, file, category = 'document', customName = '') {
+async function dbUploadPatientFile(pid, file, category = 'document', customName = '', replaceExistingPhoto = false) {
   if (DB_MODE !== 'mysql') {
     return { ok: false, error: 'MySQL database must be online to store files' };
   }
   const fd = new FormData();
   fd.append('patientId', pid);
   fd.append('category', category);
+  if (replaceExistingPhoto && category === 'photo') {
+    fd.append('replaceExistingPhoto', '1');
+  }
   const cleanCustomName = String(customName || '').trim();
   if (cleanCustomName) {
     fd.append('fileName', cleanCustomName);
@@ -159,6 +166,10 @@ async function dbUploadPatientFile(pid, file, category = 'document', customName 
   const j = await res.json();
   if (j.ok && j.file) {
     if (!Array.isArray(sakinaPatientFiles[pid])) sakinaPatientFiles[pid] = [];
+    if (Array.isArray(j.replacedPhotoIds) && j.replacedPhotoIds.length) {
+      const removedSet = new Set(j.replacedPhotoIds.map(Number));
+      sakinaPatientFiles[pid] = sakinaPatientFiles[pid].filter(f => !removedSet.has(Number(f.id)));
+    }
     sakinaPatientFiles[pid].unshift(j.file);
   }
   return j;

@@ -1,15 +1,15 @@
 <?php
-$userName = $authUser['full_name'] ?? 'Dr. Layan Ahmed';
-$userRole = $authUser['role'] ?? 'Clinic Director';
+$userName = $authUser['full_name'] ?? 'Admin';
+$userRole = $authUser['role'] ?? 'Admin';
 $userParts = preg_split('/\s+/', trim($userName));
 $userInitials = strtoupper(substr($userParts[0] ?? 'D', 0, 1) . substr($userParts[1] ?? '', 0, 1));
 ?>
   <!-- ================= COLLAPSIBLE SIDEBAR (DEVINGINE THEME) ================= -->
   <aside class="dv-sidebar" id="dvSidebar">
     <div class="dv-brand">
-      <div class="dv-brand-mark">A</div>
+      <div class="dv-brand-mark dv-logo-badge"><img src="images/clinic-logo.png" alt="PANTI WISMA ATARAXIS Logo" /></div>
       <div class="dv-brand-text">
-        <strong id="brandTitle">Atraxix Rehabilitation</strong>
+        <strong id="brandTitle">PANTI WISMA ATARAXIS</strong>
       </div>
     </div>
 
@@ -37,10 +37,12 @@ $userInitials = strtoupper(substr($userParts[0] ?? 'D', 0, 1) . substr($userPart
       </button>
 
       <div class="dv-nav-section">Administration</div>
+      <?php if (isAdminUser($authUser ?? null)): ?>
       <button type="button" class="dv-nav-btn" data-view="settings">
         <span class="dv-nav-code"><i class="bi bi-gear" aria-hidden="true"></i></span>
         <span class="dv-nav-text">Settings &amp; Fields</span>
       </button>
+      <?php endif; ?>
       <a href="https://wa.me/249909302576" target="_blank" rel="noopener noreferrer" class="dv-nav-btn text-decoration-none" id="btnSidebarHelp" title="WhatsApp Support (+249909302576)">
         <span class="dv-nav-code"><i class="bi bi-question-circle" aria-hidden="true"></i></span>
         <span class="dv-nav-text">Help</span>

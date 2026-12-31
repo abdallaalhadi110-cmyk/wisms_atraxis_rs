@@ -37,10 +37,11 @@ if errorlevel 1 (
 
 echo.
 echo ============================================================
-echo   Atraxix Online Tunnel (Main Site + Preview)
-echo   - Main site : use the https://*.trycloudflare.com URL below
-echo   - Preview   : add /preview_typography.php to that URL
-echo   - Login     : dr.layan@atraxix.local / Admin@1234
+echo   PANTI WISMA ATARAXIS - Online Tunnel
+echo   - Main site     : use the https://*.trycloudflare.com URL below
+echo   - Theme preview : add /dashboard-theme-preview.html to that URL
+echo   - Admin Login   : admin / jfifjfbnfi94049
+echo   - Doctor Login  : dr.andi / kfvnjfodjdk
 echo   Keep this window open while using the online link!
 echo ============================================================
 echo.

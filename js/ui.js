@@ -22,6 +22,10 @@ function setMobileSidebarOpen(open) {
 }
 
 function switchView(viewId) {
+  if (viewId === 'settings' && !canDo('manageFields')) {
+    showToast('Admin permission required');
+    return;
+  }
   const target = document.getElementById(viewId);
   if (!target) return;
   document.querySelectorAll('.dv-view').forEach(v => v.classList.remove('active'));
@@ -316,7 +320,7 @@ function buildSavedAttachmentRowsHtml(pid, prefix) {
       actionsHtml: `
         <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="btn-outline-dv btn-sm py-1 px-2 text-decoration-none">View</a>
         <a href="${escapeHtml(f.url)}&amp;download=1" class="btn-outline-dv btn-sm py-1 px-2 text-decoration-none" title="Download"><i class="bi bi-download" aria-hidden="true"></i></a>
-        <button type="button" class="btn-danger-dv btn-sm py-1 px-2" onclick="removePatientAttachment('${pidEsc}', ${Number(f.id)}, '${escapeHtml(prefix)}')">Delete</button>
+        ${canDo('deleteFiles') ? `<button type="button" class="btn-danger-dv btn-sm py-1 px-2" onclick="removePatientAttachment('${pidEsc}', ${Number(f.id)}, '${escapeHtml(prefix)}')">Delete</button>` : ''}
       `
     });
   }).join('');

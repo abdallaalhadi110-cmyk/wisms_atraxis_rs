@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS `appointments` (
   `type` VARCHAR(80) NOT NULL DEFAULT 'Follow-up Session',
   `appt_date` DATE NOT NULL,
   `appt_time` VARCHAR(16) NOT NULL DEFAULT '09:00',
-  `provider` VARCHAR(120) NOT NULL DEFAULT 'Dr. Layan Ahmed',
+  `provider` VARCHAR(120) NOT NULL DEFAULT 'Admin',
   `status` VARCHAR(40) NOT NULL DEFAULT 'Confirmed',
   `notes` TEXT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -95,7 +95,7 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
   `patient_id` VARCHAR(32) NOT NULL,
   `action_name` VARCHAR(100) NOT NULL,
   `detail` VARCHAR(255) NOT NULL DEFAULT '',
-  `performed_by` VARCHAR(120) NOT NULL DEFAULT 'Dr. Layan Ahmed',
+  `performed_by` VARCHAR(120) NOT NULL DEFAULT 'Admin',
   `created_at_label` VARCHAR(60) NOT NULL DEFAULT '',
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -133,7 +133,7 @@ CREATE TABLE IF NOT EXISTS `patient_files` (
   `file_name` VARCHAR(255) NOT NULL,
   `mime_type` VARCHAR(120) NOT NULL DEFAULT 'application/octet-stream',
   `file_size` INT UNSIGNED NOT NULL DEFAULT 0,
-  `uploaded_by` VARCHAR(120) NOT NULL DEFAULT 'Dr. Layan Ahmed',
+  `uploaded_by` VARCHAR(120) NOT NULL DEFAULT 'Admin',
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_pf_patient` (`patient_id`),
@@ -161,18 +161,19 @@ INSERT IGNORE INTO `custom_fields`
   (`field_key`, `label`, `field_type`, `section_id`, `placeholder`, `options_json`, `is_required`, `full_width`, `sort_order`)
 VALUES
   ('name', 'Full Name', 'text', 'quick', 'e.g., Mohamed Ahmed', '[]', 1, 0, 1),
-  ('phone', 'Phone Number', 'tel', 'quick', '05xxxxxxxx', '[]', 0, 0, 2),
-  ('program', 'Program Type', 'select', 'quick', 'Select Program', '["Addiction Treatment","Mental Health","Aftercare"]', 0, 0, 3),
-  ('risk', 'Risk Level', 'select', 'quick', 'Select Risk Level', '["Medium","Low","High"]', 0, 0, 4),
-  ('email', 'Email Address', 'email', 'contact', 'name@example.com', '[]', 0, 0, 5),
-  ('emergency', 'Emergency Contact', 'text', 'contact', 'Contact name and phone', '[]', 0, 0, 6),
-  ('address', 'Address', 'text', 'contact', 'Street, City', '[]', 0, 1, 7),
-  ('visitReason', 'Reason for Visit', 'textarea', 'evaluation', 'Describe reason for visit', '[]', 0, 1, 8),
-  ('diagnosis', 'Expected Diagnosis', 'text', 'evaluation', 'Primary diagnosis', '[]', 0, 0, 9),
-  ('nextAppointment', 'Next Appointment', 'date', 'evaluation', '', '[]', 0, 0, 10),
-  ('substanceUsed', 'Substance Used', 'text', 'history', 'Specify substance if any', '[]', 0, 0, 11),
-  ('currentMedications', 'Current Medications', 'text', 'history', 'List current medications', '[]', 0, 0, 12),
-  ('notes', 'Notes', 'textarea', 'history', 'Additional clinical notes', '[]', 0, 1, 13);
+  ('dateOfBirth', 'Date of Birth', 'date', 'quick', '', '[]', 0, 0, 2),
+  ('phone', 'Phone Number', 'tel', 'quick', '05xxxxxxxx', '[]', 0, 0, 3),
+  ('program', 'Program Type', 'select', 'quick', 'Select Program', '["Addiction Treatment","Mental Health","Aftercare"]', 0, 0, 4),
+  ('risk', 'Risk Level', 'select', 'quick', 'Select Risk Level', '["Medium","Low","High"]', 0, 0, 5),
+  ('email', 'Email Address', 'email', 'contact', 'name@example.com', '[]', 0, 0, 6),
+  ('emergency', 'Emergency Contact', 'text', 'contact', 'Contact name and phone', '[]', 0, 0, 7),
+  ('address', 'Address', 'text', 'contact', 'Street, City', '[]', 0, 1, 8),
+  ('visitReason', 'Reason for Visit', 'textarea', 'evaluation', 'Describe reason for visit', '[]', 0, 1, 9),
+  ('diagnosis', 'Expected Diagnosis', 'text', 'evaluation', 'Primary diagnosis', '[]', 0, 0, 10),
+  ('nextAppointment', 'Next Appointment', 'date', 'evaluation', '', '[]', 0, 0, 11),
+  ('substanceUsed', 'Substance Used', 'text', 'history', 'Specify substance if any', '[]', 0, 0, 12),
+  ('currentMedications', 'Current Medications', 'text', 'history', 'List current medications', '[]', 0, 0, 13),
+  ('notes', 'Notes', 'textarea', 'history', 'Additional clinical notes', '[]', 0, 1, 14);
 
--- Note: Default doctor account (dr.layan@atraxix.local / Admin@1234) is
--- created automatically with a secure bcrypt hash on first visit to install.php or login.php.
+-- Note: Default accounts (admin / dr.andi) are created automatically
+-- with secure bcrypt hashes on first visit to install.php or login.php.

@@ -69,7 +69,7 @@
   });
 
   document.getElementById('sidebarProfileBox').addEventListener('click', () => {
-    showToast('Account: Dr. Layan Ahmed - Clinic Director');
+    showToast('Account: ' + (window.activeClinicianName || 'Admin') + ' - ' + (window.activeUserRole || 'Admin'));
   });
 
   if (typeof updateDashboardDateLabel === 'function') updateDashboardDateLabel();

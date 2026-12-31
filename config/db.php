@@ -35,20 +35,30 @@ function getDB(): PDO {
 }
 
 /**
- * Ensures at least one clinician account exists in the users table.
- * Default credentials: dr.layan@atraxix.local / Admin@1234
+ * Ensures the default Admin and Doctor accounts exist in the users table.
  */
 function ensureDefaultAdmin(PDO $pdo): void {
+    $upsertAccount = static function (string $fullName, string $role, string $loginId, string $password) use ($pdo): void {
+        $chk = $pdo->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
+        $chk->execute([$loginId]);
+        if (!$chk->fetch()) {
+            $ins = $pdo->prepare(
+                'INSERT INTO users (full_name, role, email, password_hash) VALUES (?, ?, ?, ?)'
+            );
+            $ins->execute([
+                $fullName,
+                $role,
+                $loginId,
+                password_hash($password, PASSWORD_DEFAULT),
+            ]);
+        }
+    };
+
     $count = (int)$pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
     if ($count === 0) {
-        $stmt = $pdo->prepare(
-            'INSERT INTO users (full_name, role, email, password_hash) VALUES (?, ?, ?, ?)'
-        );
-        $stmt->execute([
-            'Dr. Layan Ahmed',
-            'Clinic Director',
-            'dr.layan@atraxix.local',
-            password_hash('Admin@1234', PASSWORD_DEFAULT),
-        ]);
+        $upsertAccount('Admin', 'Admin', 'admin', 'jfifjfbnfi94049');
+        $upsertAccount('Dr. Andi', 'Doctor', 'dr.andi', 'kfvnjfodjdk');
+    } else {
+        $upsertAccount('Dr. Andi', 'Doctor', 'dr.andi', 'kfvnjfodjdk');
     }
 }

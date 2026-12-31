@@ -112,7 +112,7 @@ try {
                `file_name` VARCHAR(255) NOT NULL,
                `mime_type` VARCHAR(120) NOT NULL DEFAULT \'application/octet-stream\',
                `file_size` INT UNSIGNED NOT NULL DEFAULT 0,
-               `uploaded_by` VARCHAR(120) NOT NULL DEFAULT \'Dr. Layan Ahmed\',
+               `uploaded_by` VARCHAR(120) NOT NULL DEFAULT \'Admin\',
                `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                PRIMARY KEY (`id`),
                KEY `idx_pf_patient` (`patient_id`),
@@ -147,6 +147,7 @@ try {
             'mode' => 'mysql',
             'authenticated' => $user !== null,
             'user' => $user,
+            'permissions' => currentPermissions(),
         ]);
     }
 
@@ -350,6 +351,7 @@ try {
 
     /* ---- DELETE PATIENT ---- */
     if ($action === 'delete_patient' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        requireAdminApi();
         checkWriteCsrf();
         $body = readJsonBody();
         $id = trim((string)($body['id'] ?? ''));
@@ -389,6 +391,7 @@ try {
 
     /* ---- DELETE APPOINTMENT ---- */
     if ($action === 'delete_appointment' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        requireAdminApi();
         checkWriteCsrf();
         $body = readJsonBody();
         $id = trim((string)($body['id'] ?? ''));
@@ -427,6 +430,7 @@ try {
 
     /* ---- DELETE TREATMENT PLAN ---- */
     if ($action === 'delete_treatment' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        requireAdminApi();
         checkWriteCsrf();
         $body = readJsonBody();
         $id = trim((string)($body['id'] ?? ''));
@@ -458,6 +462,7 @@ try {
 
     /* ---- SAVE CUSTOM FIELDS SCHEMA ---- */
     if ($action === 'save_fields' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        requireAdminApi();
         checkWriteCsrf();
         $body = readJsonBody();
         $fields = $body['fields'] ?? null;
@@ -572,6 +577,14 @@ try {
 
         $pdo->beginTransaction();
         try {
+            $replacedPhotoIds = [];
+            $replacePhoto = ($category === 'photo' && !empty($_POST['replaceExistingPhoto']));
+            if ($replacePhoto) {
+                $oldStmt = $pdo->prepare('SELECT id FROM patient_files WHERE patient_id = ? AND file_category = ?');
+                $oldStmt->execute([$pid, 'photo']);
+                $replacedPhotoIds = array_map('intval', $oldStmt->fetchAll(PDO::FETCH_COLUMN));
+            }
+
             $insMeta = $pdo->prepare(
                 'INSERT INTO patient_files (patient_id, file_category, file_name, mime_type, file_size, uploaded_by)
                  VALUES (?, ?, ?, ?, ?, ?)'
@@ -593,9 +606,16 @@ try {
                 $insChunk->execute();
             }
 
+            if ($replacedPhotoIds) {
+                $delPlaceholders = implode(',', array_fill(0, count($replacedPhotoIds), '?'));
+                $delOld = $pdo->prepare("DELETE FROM patient_files WHERE id IN ($delPlaceholders) AND patient_id = ? AND file_category = 'photo'");
+                $delOld->execute([...$replacedPhotoIds, $pid]);
+            }
+
             $pdo->commit();
             jsonResponse([
                 'ok' => true,
+                'replacedPhotoIds' => $replacedPhotoIds,
                 'file' => [
                     'id'         => $fileId,
                     'patientId'  => $pid,
@@ -698,6 +718,7 @@ try {
 
     /* ---- DELETE PATIENT FILE FROM MYSQL ---- */
     if ($action === 'delete_file' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        requireAdminApi();
         checkWriteCsrf();
         $ensureFilesSchema($pdo);
         $body = readJsonBody();
@@ -722,6 +743,7 @@ try {
 
     /* ---- EXPORT CSV FROM MYSQL ---- */
     if ($action === 'export_csv') {
+        requireAdminApi();
         $patients = array_map(
             'rowToPatient',
             $pdo->query('SELECT * FROM patients ORDER BY created_at DESC')->fetchAll()
@@ -729,7 +751,7 @@ try {
         $fields = $pdo->query('SELECT field_key, label FROM custom_fields ORDER BY sort_order ASC')->fetchAll();
 
         header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="atraxix-patient-records.csv"');
+        header('Content-Disposition: attachment; filename="panti-wisma-ataraxis-patient-records.csv"');
 
         $out = fopen('php://output', 'w');
         fwrite($out, "\xEF\xBB\xBF");

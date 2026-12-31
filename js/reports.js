@@ -19,6 +19,10 @@ function downloadCsvRows(cols, list, filename) {
 }
 
 function exportReport(scope = 'all') {
+  if (!canDo('exportCsv')) {
+    showToast('Admin permission required');
+    return;
+  }
   if (scope === 'active') {
     const activeCases = sakinaPatients.filter(p => p.status === 'Active' || p.status === 'Needs Follow-up');
     downloadCsvRows([
@@ -28,7 +32,7 @@ function exportReport(scope = 'all') {
       { key: 'risk', label: 'Risk Level' },
       { key: 'status', label: 'Status' },
       { key: 'createdAt', label: 'Registered' }
-    ], activeCases, 'atraxix-active-cases-report.csv');
+    ], activeCases, 'panti-wisma-ataraxis-active-cases-report.csv');
     showToast('Active cases CSV exported');
     return;
   }
@@ -52,7 +56,7 @@ function exportReport(scope = 'all') {
       { key: 'status', label: 'Status' },
       { key: 'planProgress', label: 'Plan Progress' },
       { key: 'createdAt', label: 'Registered' }
-    ], rows, 'atraxix-recovery-rates-report.csv');
+    ], rows, 'panti-wisma-ataraxis-recovery-rates-report.csv');
     showToast('Recovery rates CSV exported');
     return;
   }
@@ -68,7 +72,7 @@ function exportReport(scope = 'all') {
     { key: 'lastVisit', label: 'Last Visit' },
     ...patientFields.map(f => ({ key: f.key, label: f.label }))
   ];
-  downloadCsvRows(cols, sakinaPatients, 'atraxix-patient-records.csv');
+  downloadCsvRows(cols, sakinaPatients, 'panti-wisma-ataraxis-patient-records.csv');
   showToast('CSV report exported');
 }
 
@@ -109,7 +113,7 @@ function openReportModal(title) {
     `;
     const footer = `
       <button type="button" class="btn-outline-dv" data-bs-dismiss="modal">Close</button>
-      <button type="button" class="btn-pink" onclick="exportReport('active')">Export CSV</button>
+      ${canDo('exportCsv') ? '<button type="button" class="btn-pink" onclick="exportReport(\'active\')">Export CSV</button>' : ''}
     `;
     openModal('Report: ' + title, body, footer);
     return;
@@ -175,7 +179,7 @@ function openReportModal(title) {
     `;
     const footer = `
       <button type="button" class="btn-outline-dv" data-bs-dismiss="modal">Close</button>
-      <button type="button" class="btn-pink" onclick="exportReport('recovery')">Export CSV</button>
+      ${canDo('exportCsv') ? '<button type="button" class="btn-pink" onclick="exportReport(\'recovery\')">Export CSV</button>' : ''}
     `;
     openModal('Report: ' + title, body, footer);
     return;
@@ -201,7 +205,7 @@ function openReportModal(title) {
   `;
   const footer = `
     <button type="button" class="btn-outline-dv" data-bs-dismiss="modal">Close</button>
-    <button type="button" class="btn-pink" onclick="exportReport()">Export CSV</button>
+    ${canDo('exportCsv') ? '<button type="button" class="btn-pink" onclick="exportReport()">Export CSV</button>' : ''}
   `;
   openModal('Report: ' + title, body, footer);
 }

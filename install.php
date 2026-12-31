@@ -44,7 +44,7 @@ try {
 
     $pdo = getDB();
     ensureDefaultAdmin($pdo);
-    $messages[] = 'Default clinician account verified (dr.layan@atraxix.local / Admin@1234).';
+    $messages[] = 'Default accounts verified (admin & dr.andi).';
 
     $flowCount = (int)$pdo->query('SELECT COUNT(*) FROM flow_history')->fetchColumn();
     if ($flowCount === 0) {
@@ -65,16 +65,17 @@ try {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Database Setup | Atraxix Rehabilitation Center</title>
+  <title>Database Setup | PANTI WISMA ATARAXIS</title>
+  <link rel="icon" type="image/png" href="images/clinic-logo.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261226a">
 </head>
 <body class="d-flex align-items-center justify-content-center min-vh-100 p-3">
   <div class="dv-card" style="max-width:560px;width:100%;">
     <div class="d-flex align-items-center gap-3 mb-3">
-      <div class="dv-avatar" style="width:44px;height:44px;font-size:18px;">A</div>
+      <div class="dv-install-logo"><img src="images/clinic-logo.png" alt="PANTI WISMA ATARAXIS Logo" /></div>
       <div>
-        <h1 class="h5 fw-bold mb-0">Atraxix MySQL Installer</h1>
+        <h1 class="h5 fw-bold mb-0">PANTI WISMA ATARAXIS Installer</h1>
         <div class="small text-muted">Automatic database and table setup</div>
       </div>
     </div>
@@ -98,9 +99,9 @@ try {
         <?php endforeach; ?>
       </ul>
       <div class="p-3 rounded-3 mb-3 small" style="background:var(--dv-bg);border:1px solid var(--dv-border);">
-        <div class="fw-bold mb-1">Default Clinician Login:</div>
-        <div>Email: <code>dr.layan@atraxix.local</code></div>
-        <div>Password: <code>Admin@1234</code></div>
+        <div class="fw-bold mb-1">Default Accounts:</div>
+        <div>Admin (Full): <code>admin</code> / <code>jfifjfbnfi94049</code></div>
+        <div>Dr. Andi (Doctor): <code>dr.andi</code> / <code>kfvnjfodjdk</code></div>
       </div>
       <div class="d-flex gap-2">
         <a href="login.php" class="btn btn-pink">Go to Sign In</a>

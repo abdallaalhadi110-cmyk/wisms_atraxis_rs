@@ -17,6 +17,7 @@ const FIELD_SECTIONS = [
 
 const DEFAULT_PATIENT_FIELDS = [
   { key: 'name',               label: 'Full Name',           type: 'text',     section: 'quick',      placeholder: 'e.g., Mohamed Ahmed',       options: [], required: true,  fullWidth: false },
+  { key: 'dateOfBirth',        label: 'Date of Birth',       type: 'date',     section: 'quick',      placeholder: '',                          options: [], required: false, fullWidth: false },
   { key: 'phone',              label: 'Phone Number',        type: 'tel',      section: 'quick',      placeholder: '05xxxxxxxx',                options: [], required: false, fullWidth: false },
   { key: 'program',            label: 'Program Type',        type: 'select',   section: 'quick',      placeholder: 'Select Program',            options: ['Addiction Treatment', 'Mental Health', 'Aftercare'], required: false, fullWidth: false },
   { key: 'risk',               label: 'Risk Level',          type: 'select',   section: 'quick',      placeholder: 'Select Risk Level',         options: ['Medium', 'Low', 'High'], required: false, fullWidth: false },
@@ -118,12 +119,19 @@ function persistAll() {
   localStorage.setItem('sakina-selected', selectedPatientId || '');
 }
 
+function canDo(perm) {
+  if (window.userPermissions && typeof window.userPermissions === 'object') {
+    return Boolean(window.userPermissions[perm]);
+  }
+  return false;
+}
+
 function addAudit(pid, action, detail) {
   if (!pid) return;
   if (!sakinaAudit[pid]) sakinaAudit[pid] = [];
   const entry = {
     at: new Date().toLocaleString('en-US'),
-    user: window.activeClinicianName || 'Dr. Layan Ahmed',
+    user: window.activeClinicianName || 'Admin',
     action: action,
     detail: detail
   };

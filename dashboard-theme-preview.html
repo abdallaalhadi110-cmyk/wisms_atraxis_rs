@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-palette="navy-gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PANTI WISMA ATARAXIS | Dashboard Theme Preview</title>
+  <link rel="icon" type="image/png" href="images/clinic-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    /* =====================================================================
+       COLOR PALETTES (4 Cohesive Matte-3D Clinical Themes)
+       ===================================================================== */
+    :root,
+    [data-palette="navy-gold"] {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --border: #d8e1ec;
+      --edge: #c0cde0;
+      --text: #10203a;
+      --muted: #5a6b82;
+      --primary: #0f2e66;
+      --primary-dark: #091d42;
+      --primary-soft: #e8effa;
+      --accent: #c68a12;
+      --accent-soft: #fdf5e3;
+      --kpi-1: #0f2e66;
+      --kpi-1-soft: #e8effa;
+      --kpi-2: #2563a6;
+      --kpi-2-soft: #e8f1fb;
+      --kpi-3: #c68a12;
+      --kpi-3-soft: #fdf5e3;
+      --kpi-4: #16805c;
+      --kpi-4-soft: #e6f5ef;
+      --save: #16805c;
+      --save-edge: #116347;
+      --save-lip: #0b4632;
+      --danger: #c43640;
+      --danger-edge: #9d2730;
+      --danger-lip: #7a1b22;
+      --sidebar-w: 256px;
+      --sidebar-collapsed: 78px;
+    }
+    [data-bs-theme="dark"][data-palette="navy-gold"] {
+      --bg: #0c1424;
+      --surface: #131f35;
+      --border: #253654;
+      --edge: #070d18;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b6fd4;
+      --primary-dark: #1d448f;
+      --primary-soft: #1a2c4d;
+      --accent: #e0a629;
+      --accent-soft: #312714;
+      --kpi-1: #4f84eb;
+      --kpi-1-soft: #192b4b;
+      --kpi-2: #4da0e8;
+      --kpi-2-soft: #152b42;
+      --kpi-3: #e0a629;
+      --kpi-3-soft: #312714;
+      --kpi-4: #2db383;
+      --kpi-4-soft: #122d24;
+    }
+
+    [data-palette="clinical-teal"] {
+      --bg: #f2f6f6;
+      --surface: #ffffff;
+      --border: #d4e2e2;
+      --edge: #b9cccc;
+      --text: #132a2e;
+      --muted: #567074;
+      --primary: #0f6e6e;
+      --primary-dark: #084d4d;
+      --primary-soft: #e5f4f4;
+      --accent: #c47a3b;
+      --accent-soft: #fbf1e7;
+      --kpi-1: #0f6e6e;
+      --kpi-1-soft: #e5f4f4;
+      --kpi-2: #25738a;
+      --kpi-2-soft: #e6f2f6;
+      --kpi-3: #c47a3b;
+      --kpi-3-soft: #fbf1e7;
+      --kpi-4: #188662;
+      --kpi-4-soft: #e6f5ef;
+      --save: #188662;
+      --save-edge: #11684b;
+      --save-lip: #0b4a35;
+      --danger: #c43d3d;
+      --danger-edge: #9b2d2d;
+      --danger-lip: #781f1f;
+    }
+    [data-bs-theme="dark"][data-palette="clinical-teal"] {
+      --bg: #0d181a;
+      --surface: #142427;
+      --border: #253e42;
+      --edge: #070f10;
+      --text: #eef6f6;
+      --muted: #92adb0;
+      --primary: #22a0a0;
+      --primary-dark: #116666;
+      --primary-soft: #173337;
+      --accent: #df9555;
+      --accent-soft: #31241a;
+      --kpi-1: #28b0b0;
+      --kpi-1-soft: #173337;
+      --kpi-2: #4aa3bd;
+      --kpi-2-soft: #162e36;
+      --kpi-3: #df9555;
+      --kpi-3-soft: #31241a;
+      --kpi-4: #31b88a;
+      --kpi-4-soft: #133026;
+    }
+
+    [data-palette="healing-sage"] {
+      --bg: #f5f6f3;
+      --surface: #ffffff;
+      --border: #dbe0d8;
+      --edge: #c2cabd;
+      --text: #1c2621;
+      --muted: #5c6b62;
+      --primary: #2b6a55;
+      --primary-dark: #1b4a3a;
+      --primary-soft: #eaf3ef;
+      --accent: #b88424;
+      --accent-soft: #faf3e1;
+      --kpi-1: #2b6a55;
+      --kpi-1-soft: #eaf3ef;
+      --kpi-2: #3b5e7a;
+      --kpi-2-soft: #e8eff5;
+      --kpi-3: #b88424;
+      --kpi-3-soft: #faf3e1;
+      --kpi-4: #4d7c4f;
+      --kpi-4-soft: #edf4ec;
+      --save: #2b6a55;
+      --save-edge: #1e4f3f;
+      --save-lip: #14362b;
+      --danger: #b83b3b;
+      --danger-edge: #912c2c;
+      --danger-lip: #6f2020;
+    }
+    [data-bs-theme="dark"][data-palette="healing-sage"] {
+      --bg: #111714;
+      --surface: #1a241f;
+      --border: #2d3d35;
+      --edge: #090d0b;
+      --text: #eef3f0;
+      --muted: #98a89f;
+      --primary: #3e9678;
+      --primary-dark: #25614c;
+      --primary-soft: #1d332a;
+      --accent: #d9a441;
+      --accent-soft: #302817;
+      --kpi-1: #47a685;
+      --kpi-1-soft: #1d332a;
+      --kpi-2: #628fb3;
+      --kpi-2-soft: #1a2833;
+      --kpi-3: #d9a441;
+      --kpi-3-soft: #302817;
+      --kpi-4: #71ad73;
+      --kpi-4-soft: #1f2e1f;
+    }
+
+    [data-palette="refined-burgundy"] {
+      --bg: #f5f4f7;
+      --surface: #ffffff;
+      --border: #dedae3;
+      --edge: #c5bfd0;
+      --text: #1f2433;
+      --muted: #62697d;
+      --primary: #9f2c54;
+      --primary-dark: #731c3a;
+      --primary-soft: #f7eaf0;
+      --accent: #334e68;
+      --accent-soft: #eaf0f6;
+      --kpi-1: #9f2c54;
+      --kpi-1-soft: #f7eaf0;
+      --kpi-2: #4c4a9c;
+      --kpi-2-soft: #ededf8;
+      --kpi-3: #334e68;
+      --kpi-3-soft: #eaf0f6;
+      --kpi-4: #188460;
+      --kpi-4-soft: #e6f5ef;
+      --save: #188460;
+      --save-edge: #116649;
+      --save-lip: #0b4833;
+      --danger: #bf3642;
+      --danger-edge: #962731;
+      --danger-lip: #741b23;
+    }
+    [data-bs-theme="dark"][data-palette="refined-burgundy"] {
+      --bg: #14121a;
+      --surface: #201c29;
+      --border: #363045;
+      --edge: #0a090e;
+      --text: #f3f1f7;
+      --muted: #9f9ab0;
+      --primary: #c94774;
+      --primary-dark: #8c2649;
+      --primary-soft: #331e2c;
+      --accent: #6288ab;
+      --accent-soft: #1b2733;
+      --kpi-1: #d45582;
+      --kpi-1-soft: #331e2c;
+      --kpi-2: #7674cc;
+      --kpi-2-soft: #23223b;
+      --kpi-3: #6288ab;
+      --kpi-3-soft: #1b2733;
+      --kpi-4: #2db383;
+      --kpi-4-soft: #132f25;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      overflow-x: hidden;
+      transition: none;
+    }
+
+    /* Layout */
+    .dv-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .dv-sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 1030;
+      transition: width 0.22s ease, transform 0.22s ease;
+    }
+
+    .dv-wrapper.sidebar-collapsed .dv-sidebar {
+      width: var(--sidebar-collapsed);
+    }
+
+    .dv-brand {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 16px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 70px;
+      border-bottom: 3px solid var(--primary-dark);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dv-logo-badge {
+      width: 40px;
+      height: 40px;
+      background: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      padding: 2px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    .dv-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .dv-brand-text {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .dv-brand-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .dv-wrapper.sidebar-collapsed .dv-brand-text,
+    .dv-wrapper.sidebar-collapsed .dv-nav-section,
+    .dv-wrapper.sidebar-collapsed .dv-nav-text,
+    .dv-wrapper.sidebar-collapsed .dv-profile-meta {
+      display: none;
+    }
+
+    .dv-sidebar-body {
+      padding: 14px 12px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .dv-nav-section {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 10px 12px 6px;
+    }
+
+    .dv-nav-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dv-nav-btn .dv-nav-code {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .dv-nav-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .dv-nav-btn:hover .dv-nav-code {
+      background: var(--surface);
+      color: var(--primary);
+    }
+
+    .dv-nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+
+    .dv-nav-btn.active .dv-nav-code {
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .dv-sidebar-footer {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dv-profile-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+      border-radius: 10px;
+    }
+
+    .dv-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    /* Main Area */
+    .dv-main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      transition: margin-left 0.22s ease;
+    }
+
+    .dv-wrapper.sidebar-collapsed .dv-main {
+      margin-left: var(--sidebar-collapsed);
+    }
+
+    /* Floating Pill Topbar (Matte 3D) */
+    .dv-topbar {
+      min-height: 58px;
+      margin: 14px 24px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 14px;
+      z-index: 1020;
+      box-shadow: 0 3px 0 var(--edge);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dv-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 var(--edge);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .dv-icon-circle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dv-icon-circle:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--edge);
+    }
+
+    .dv-topbar-logo {
+      width: 38px;
+      height: 38px;
+      border-color: var(--border);
+      box-shadow: 0 2px 0 var(--edge);
+    }
+
+    .dv-search-top {
+      position: relative;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .dv-search-top i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .dv-search-top input {
+      width: 100%;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      padding: 0 14px 0 36px;
+    }
+
+    .dv-search-top input::placeholder {
+      color: var(--muted);
+    }
+
+    .dv-search-top input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .dv-pill-group {
+      height: 38px;
+      padding: 0 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      box-shadow: 0 3px 0 var(--edge);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .dv-pill-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .dv-pill-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .dv-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+    }
+
+    /* Matte 3D Buttons */
+    .btn-primary-dv,
+    .btn-outline-dv,
+    .btn-save-dv,
+    .btn-danger-dv {
+      font-weight: 700;
+      font-size: 12.5px;
+      border-radius: 10px;
+      padding: 7px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary-dv {
+      background: var(--primary);
+      border: 1px solid var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+    .btn-primary-dv:hover { filter: brightness(1.08); }
+    .btn-primary-dv:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--primary-dark); }
+
+    .btn-outline-dv {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: 0 3px 0 var(--edge);
+    }
+    .btn-outline-dv:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .btn-outline-dv:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+
+    .btn-save-dv {
+      background: var(--save);
+      border: 1px solid var(--save-edge);
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--save-lip);
+    }
+    .btn-save-dv:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--save-lip); }
+
+    .btn-danger-dv {
+      background: var(--danger);
+      border: 1px solid var(--danger-edge);
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--danger-lip);
+    }
+    .btn-danger-dv:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--danger-lip); }
+
+    .dv-cta-pill {
+      height: 38px;
+      border-radius: 999px;
+      padding: 0 15px;
+    }
+
+    /* Content */
+    .dv-content {
+      padding: 18px 24px 36px;
+      flex: 1;
+    }
+
+    /* Theme Switcher Bar */
+    .dv-palette-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 0 var(--edge);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dv-palette-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 2px 0 var(--edge);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
+    }
+
+    .dv-palette-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .dv-palette-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    .dv-dot-pair {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dv-dot-pair span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      display: inline-block;
+    }
+
+    .dv-dot-pair span + span {
+      margin-left: -4px;
+    }
+
+    .dv-swatch-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dv-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 8px 3px 4px;
+    }
+
+    .dv-swatch i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      display: inline-block;
+    }
+
+    /* Matte 3D Surface Cards */
+    .dv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 0 var(--edge);
+    }
+
+    .dv-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+
+    /* Refined Clinical Matte-3D KPI Cards (Calm Surface + 4px Top Accent) */
+    .dv-kpi-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--kpi-accent, var(--primary));
+      border-radius: 16px;
+      padding: 16px 18px 12px;
+      box-shadow: 0 4px 0 var(--edge);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.12s ease;
+    }
+
+    .dv-kpi-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .dv-kpi-1 { --kpi-accent: var(--kpi-1); --kpi-tint: var(--kpi-1-soft); }
+    .dv-kpi-2 { --kpi-accent: var(--kpi-2); --kpi-tint: var(--kpi-2-soft); }
+    .dv-kpi-3 { --kpi-accent: var(--kpi-3); --kpi-tint: var(--kpi-3-soft); }
+    .dv-kpi-4 { --kpi-accent: var(--kpi-4); --kpi-tint: var(--kpi-4-soft); }
+
+    .dv-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .dv-kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .dv-kpi-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--kpi-tint);
+      color: var(--kpi-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .dv-kpi-value {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .dv-kpi-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--kpi-accent);
+      background: var(--kpi-tint);
+      padding: 3px 9px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .dv-spark-box {
+      height: 58px;
+      margin-top: 8px;
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .dv-spark-box.is-dragging { cursor: grabbing; }
+
+    /* Timeframe Pills */
+    .dv-tf-group {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .dv-tf-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--edge);
+    }
+
+    .dv-tf-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    /* Staff list */
+    .dv-staff-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dv-staff-item:last-child { border-bottom: none; }
+
+    .dv-status-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-left: auto;
+      display: inline-block;
+    }
+
+    /* Clean Single-Line Table */
+    .dv-table {
+      font-size: 13px;
+      margin-bottom: 0;
+      color: var(--text);
+    }
+
+    .dv-table thead th {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      padding: 8px 10px;
+    }
+
+    .dv-table tbody td {
+      vertical-align: middle;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .dv-table tbody tr:last-child td { border-bottom: none; }
+
+    .dv-table tbody tr:hover td {
+      background: var(--primary-soft);
+    }
+
+    .dv-file-id-inline {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    .dv-badge {
+      display: inline-block;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .dv-badge-active   { color: #ea580c; }
+    .dv-badge-stable   { color: #15803d; }
+    .dv-badge-followup { color: #991b1b; }
+    .dv-badge-complete { color: #1d4ed8; }
+
+    [data-bs-theme="dark"] .dv-badge-active   { color: #fbbf24; }
+    [data-bs-theme="dark"] .dv-badge-stable   { color: #4ade80; }
+    [data-bs-theme="dark"] .dv-badge-followup { color: #ef4444; }
+    [data-bs-theme="dark"] .dv-badge-complete { color: #60a5fa; }
+
+    /* Progress bars */
+    .dv-progress {
+      height: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .dv-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease, background-color 0.2s ease;
+    }
+
+    .dv-sidebar-backdrop { display: none; }
+
+    @media (max-width: 991.98px) {
+      .dv-sidebar { transform: translateX(-100%); }
+      .dv-wrapper.mobile-open .dv-sidebar { transform: translateX(0); }
+      .dv-sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.35);
+        z-index: 1025;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .dv-wrapper.mobile-open .dv-sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .dv-main { margin-left: 0 !important; }
+      .dv-topbar { margin: 10px 14px 0; top: 10px; }
+      .dv-content { padding: 14px 14px 28px; }
+    }
+  </style>
+</head>
+<body>
+<div class="dv-wrapper" id="dvWrapper">
+  <!-- SIDEBAR -->
+  <aside class="dv-sidebar" id="dvSidebar">
+    <div class="dv-brand">
+      <div class="dv-logo-badge"><img src="images/clinic-logo.png" alt="PANTI WISMA ATARAXIS Logo" /></div>
+      <div class="dv-brand-text">
+        <strong>PANTI WISMA ATARAXIS</strong>
+      </div>
+    </div>
+
+    <div class="dv-sidebar-body">
+      <div class="dv-nav-section">Main Menu</div>
+      <button type="button" class="dv-nav-btn active">
+        <span class="dv-nav-code"><i class="bi bi-house-door" aria-hidden="true"></i></span>
+        <span class="dv-nav-text">Dashboard</span>
+      </button>
+      <button type="button" class="dv-nav-btn">
+        <span class="dv-nav-code"><i class="bi bi-folder2-open" aria-hidden="true"></i></span>
+        <span class="dv-nav-text">Patient Records</span>
+      </button>
+      <button type="button" class="dv-nav-btn">
+        <span class="dv-nav-code"><i class="bi bi-calendar-week" aria-hidden="true"></i></span>
+        <span class="dv-nav-text">Appointments</span>
+      </button>
+      <button type="button" class="dv-nav-btn">
+        <span class="dv-nav-code"><i class="bi bi-capsule" aria-hidden="true"></i></span>
+        <span class="dv-nav-text">Treatment Plans</span>
+      </button>
+      <button type="button" class="dv-nav-btn">
+        <span class="dv-nav-code"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
+        <span class="dv-nav-text">Reports</span>
+      </button>
+
+      <div class="dv-nav-section">Administration</div>
+      <button type="button" class="dv-nav-btn">
+        <span class="dv-nav-code"><i class="bi bi-gear" aria-hidden="true"></i></span>
+        <span class="dv-nav-text">Settings &amp; Fields</span>
+      </button>
+      <button type="button" class="dv-nav-btn">
+        <span class="dv-nav-code"><i class="bi bi-question-circle" aria-hidden="true"></i></span>
+        <span class="dv-nav-text">Help</span>
+      </button>
+      <a href="index.php" class="dv-nav-btn">
+        <span class="dv-nav-code"><i class="bi bi-arrow-left" aria-hidden="true"></i></span>
+        <span class="dv-nav-text">Back to Live Site</span>
+      </a>
+    </div>
+
+    <div class="dv-sidebar-footer">
+      <div class="dv-profile-box">
+        <div class="dv-avatar">AD</div>
+        <div class="dv-profile-meta">
+          <div style="font-size:13px;font-weight:700;">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="dv-sidebar-backdrop" id="dvSidebarBackdrop"></div>
+
+  <!-- MAIN -->
+  <div class="dv-main">
+    <header class="dv-topbar">
+      <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0 flex-grow-1">
+        <button type="button" class="dv-icon-circle" id="btnToggleSidebar" aria-label="Toggle Menu">
+          <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+        </button>
+        <span class="dv-logo-badge dv-topbar-logo"><img src="images/clinic-logo.png" alt="Logo" /></span>
+        <div class="dv-search-top d-none d-md-flex">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input type="search" placeholder="Search patients, appointments, plans..." />
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <div class="dv-pill-group">
+          <button type="button" class="dv-pill-btn" title="Online: MySQL DB" aria-label="Database online">
+            <span class="dv-status-dot"></span>
+          </button>
+          <button type="button" class="dv-pill-btn" id="btnThemeToggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="dv-pill-btn" title="Settings & Fields" aria-label="Settings">
+            <i class="bi bi-sliders" aria-hidden="true"></i>
+          </button>
+        </div>
+        <button type="button" class="btn-primary-dv dv-cta-pill">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          <span>New<span class="d-none d-md-inline"> Patient</span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="dv-content">
+      <!-- Interactive Color Palette Switcher Bar -->
+      <section class="dv-palette-bar" aria-label="Color theme switcher">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span style="font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Theme:</span>
+          <button type="button" class="dv-palette-btn active" data-set-palette="navy-gold">
+            <span class="dv-dot-pair"><span style="background:#0f2e66;"></span><span style="background:#c68a12;"></span></span>
+            <span>Ataraxis Navy &amp; Gold</span>
+          </button>
+          <button type="button" class="dv-palette-btn" data-set-palette="clinical-teal">
+            <span class="dv-dot-pair"><span style="background:#0f6e6e;"></span><span style="background:#c47a3b;"></span></span>
+            <span>Calm Medical Teal</span>
+          </button>
+          <button type="button" class="dv-palette-btn" data-set-palette="healing-sage">
+            <span class="dv-dot-pair"><span style="background:#2b6a55;"></span><span style="background:#b88424;"></span></span>
+            <span>Healing Sage &amp; Slate</span>
+          </button>
+          <button type="button" class="dv-palette-btn" data-set-palette="refined-burgundy">
+            <span class="dv-dot-pair"><span style="background:#9f2c54;"></span><span style="background:#334e68;"></span></span>
+            <span>Refined Burgundy &amp; Slate</span>
+          </button>
+        </div>
+        <div class="dv-swatch-strip" id="swatchStrip"></div>
+      </section>
+
+      <!-- Header -->
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--muted);" id="previewDateLabel">Saturday, December 26, 2026</div>
+          <h1 style="font-size:24px;font-weight:800;margin:2px 0 0;">Good morning, Admin</h1>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn-outline-dv">+ Admission (+1)</button>
+          <button type="button" class="btn-outline-dv">- Discharge (-1)</button>
+        </div>
+      </div>
+
+      <!-- 4 Refined Clinical Matte-3D KPI Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="dv-kpi-card dv-kpi-1">
+            <div>
+              <div class="dv-kpi-top">
+                <span class="dv-kpi-label">Total Patients</span>
+                <span class="dv-kpi-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+              </div>
+              <div class="dv-kpi-value">12</div>
+              <div class="dv-kpi-delta">Up +9 (This Month)</div>
+            </div>
+            <div class="dv-spark-box"><canvas id="sparkPatients"></canvas></div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="dv-kpi-card dv-kpi-2">
+            <div>
+              <div class="dv-kpi-top">
+                <span class="dv-kpi-label">Today's Sessions</span>
+                <span class="dv-kpi-icon"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+              </div>
+              <div class="dv-kpi-value">3</div>
+              <div class="dv-kpi-delta">Up +3 (Active)</div>
+            </div>
+            <div class="dv-spark-box"><canvas id="sparkSessions"></canvas></div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="dv-kpi-card dv-kpi-3">
+            <div>
+              <div class="dv-kpi-top">
+                <span class="dv-kpi-label">Active Cases</span>
+                <span class="dv-kpi-icon"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
+              </div>
+              <div class="dv-kpi-value">7</div>
+              <div class="dv-kpi-delta">Up +7 (In Care)</div>
+            </div>
+            <div class="dv-spark-box"><canvas id="sparkActive"></canvas></div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="dv-kpi-card dv-kpi-4">
+            <div>
+              <div class="dv-kpi-top">
+                <span class="dv-kpi-label">Recovery Rate</span>
+                <span class="dv-kpi-icon"><i class="bi bi-graph-up" aria-hidden="true"></i></span>
+              </div>
+              <div class="dv-kpi-value">42%</div>
+              <div class="dv-kpi-delta">42% (Completed/Stable)</div>
+            </div>
+            <div class="dv-spark-box"><canvas id="sparkRecovery"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patient Flow Chart + Clinical Team -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-8">
+          <div class="dv-card h-100">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h2 class="dv-card-title">Patient Flow Index</h2>
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="dv-tf-group" id="tfGroup">
+                  <button type="button" class="dv-tf-btn active" data-tf="1D">Daily</button>
+                  <button type="button" class="dv-tf-btn" data-tf="1W">Weekly</button>
+                  <button type="button" class="dv-tf-btn" data-tf="1M">Monthly</button>
+                  <button type="button" class="dv-tf-btn" data-tf="1Y">Yearly</button>
+                </div>
+                <div class="d-flex align-items-baseline gap-2">
+                  <span style="font-size:20px;font-weight:800;" id="flowVal">12</span>
+                  <span style="font-size:11.5px;font-weight:700;color:var(--primary);" id="flowDelta">Up +7 (140.00%)</span>
+                </div>
+              </div>
+            </div>
+            <div style="height:240px;position:relative;">
+              <canvas id="flowCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="dv-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="dv-card-title">Clinical Team</h2>
+                <span style="font-size:11px;font-weight:800;color:var(--primary);">3 Active</span>
+              </div>
+              <div class="dv-staff-item">
+                <div class="dv-avatar" style="background:var(--kpi-1);">AD</div>
+                <div style="font-size:13px;font-weight:700;">Admin</div>
+                <span class="dv-status-indicator" style="background:#16a34a;" title="Online"></span>
+              </div>
+              <div class="dv-staff-item">
+                <div class="dv-avatar" style="background:var(--kpi-2);box-shadow:0 2px 0 rgba(0,0,0,0.2);">DA</div>
+                <div style="font-size:13px;font-weight:700;">Dr. Andi</div>
+                <span class="dv-status-indicator" style="background:#16a34a;" title="Online"></span>
+              </div>
+              <div class="dv-staff-item">
+                <div class="dv-avatar" style="background:var(--kpi-3);box-shadow:0 2px 0 rgba(0,0,0,0.2);">NS</div>
+                <div style="font-size:13px;font-weight:700;">Ms. Noura Salem</div>
+                <span class="dv-status-indicator" style="background:#d97706;" title="In Session"></span>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3" style="border-top:1px solid var(--border);">
+              <div style="font-size:12px;font-weight:800;margin-bottom:8px;">Quick Actions</div>
+              <div class="d-grid gap-2" style="grid-template-columns:1fr 1fr;">
+                <button type="button" class="btn-outline-dv">Add Patient</button>
+                <button type="button" class="btn-outline-dv">Book Appt</button>
+                <button type="button" class="btn-outline-dv">New Plan</button>
+                <button type="button" class="btn-outline-dv">Export CSV</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean 3-Column Recently Added Patients + Treatment Plan Distribution -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-xl-8">
+          <div class="dv-card h-100">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h2 class="dv-card-title">Recently Added Patients</h2>
+              <button type="button" class="btn-outline-dv">View All</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table dv-table">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="dv-avatar" style="width:32px;height:32px;font-size:11px;background:var(--kpi-1);">HN</div>
+                        <span class="fw-bold">Huda Nasser</span>
+                        <span class="dv-file-id-inline">#SK-19855</span>
+                      </div>
+                    </td>
+                    <td><span class="dv-badge dv-badge-active">Active</span></td>
+                    <td class="text-end"><button type="button" class="btn-outline-dv">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="dv-avatar" style="width:32px;height:32px;font-size:11px;background:var(--kpi-2);box-shadow:0 2px 0 rgba(0,0,0,0.2);">FD</div>
+                        <span class="fw-bold">Faisal Al-Dosari</span>
+                        <span class="dv-file-id-inline">#SK-19108</span>
+                      </div>
+                    </td>
+                    <td><span class="dv-badge dv-badge-active">Active</span></td>
+                    <td class="text-end"><button type="button" class="btn-outline-dv">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="dv-avatar" style="width:32px;height:32px;font-size:11px;background:var(--kpi-4);box-shadow:0 2px 0 rgba(0,0,0,0.2);">LZ</div>
+                        <span class="fw-bold">Lina Al-Zahrani</span>
+                        <span class="dv-file-id-inline">#SK-18344</span>
+                      </div>
+                    </td>
+                    <td><span class="dv-badge dv-badge-complete">Completed</span></td>
+                    <td class="text-end"><button type="button" class="btn-outline-dv">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="dv-avatar" style="width:32px;height:32px;font-size:11px;background:var(--kpi-3);box-shadow:0 2px 0 rgba(0,0,0,0.2);">TM</div>
+                        <span class="fw-bold">Tariq Mahmoud</span>
+                        <span class="dv-file-id-inline">#SK-17502</span>
+                      </div>
+                    </td>
+                    <td><span class="dv-badge dv-badge-followup">Needs Follow-up</span></td>
+                    <td class="text-end"><button type="button" class="btn-outline-dv">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="dv-avatar" style="width:32px;height:32px;font-size:11px;background:var(--kpi-2);box-shadow:0 2px 0 rgba(0,0,0,0.2);">RQ</div>
+                        <span class="fw-bold">Reem Al-Qahtani</span>
+                        <span class="dv-file-id-inline">#SK-16930</span>
+                      </div>
+                    </td>
+                    <td><span class="dv-badge dv-badge-stable">Stable</span></td>
+                    <td class="text-end"><button type="button" class="btn-outline-dv">View</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+          <div class="dv-card h-100 d-flex flex-column justify-content-between gap-3">
+            <div>
+              <h2 class="dv-card-title mb-3">Treatment Plan Distribution</h2>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                  <span>Addiction Treatment</span>
+                  <span style="color:var(--muted);">5 patients - 42%</span>
+                </div>
+                <div class="dv-progress"><div class="dv-progress-fill" style="width:42%;background:var(--kpi-1);"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                  <span>Mental Health</span>
+                  <span style="color:var(--muted);">4 patients - 33%</span>
+                </div>
+                <div class="dv-progress"><div class="dv-progress-fill" style="width:33%;background:var(--kpi-2);"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                  <span>Aftercare</span>
+                  <span style="color:var(--muted);">3 patients - 25%</span>
+                </div>
+                <div class="dv-progress"><div class="dv-progress-fill" style="width:25%;background:var(--kpi-4);"></div></div>
+              </div>
+            </div>
+
+            <div class="pt-3" style="border-top:1px solid var(--border);">
+              <div style="font-size:12px;font-weight:800;margin-bottom:8px;">Matte 3D Button System</div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn-primary-dv">Primary</button>
+                <button type="button" class="btn-outline-dv">Outline</button>
+                <button type="button" class="btn-save-dv">Save</button>
+                <button type="button" class="btn-danger-dv">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  const dateEl = document.getElementById('previewDateLabel');
+  if (dateEl) {
+    dateEl.textContent = new Date().toLocaleDateString('en-US', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+  }
+
+  let activeTf = '1D';
+  let flowChart = null;
+  const sparkCharts = {};
+
+  const TF_DATA = {
+    '1D': { labels: ['09:00', '10:30', '12:00', '13:30', '15:00', '16:30', 'Now'], data: [5, 7, 8, 9, 10, 11, 12] },
+    '1W': { labels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Today'], data: [8, 9, 9, 10, 11, 12, 12] },
+    '1M': { labels: ['Nov 28', 'Dec 5', 'Dec 12', 'Dec 19', 'Today'], data: [3, 5, 7, 10, 12] },
+    '1Y': { labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], data: [0, 0, 0, 0, 0, 3, 12] }
+  };
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = hex.replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+    const num = parseInt(full, 16);
+    if (Number.isNaN(num)) return `rgba(15, 46, 102, ${alpha})`;
+    return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
+  }
+
+  function renderSwatches() {
+    const strip = document.getElementById('swatchStrip');
+    if (!strip) return;
+    const items = [
+      { label: 'Primary', val: cssVar('--primary') },
+      { label: 'Accent', val: cssVar('--accent') },
+      { label: 'Canvas', val: cssVar('--bg') },
+      { label: 'Surface', val: cssVar('--surface') },
+      { label: 'Save', val: cssVar('--save') },
+      { label: 'Danger', val: cssVar('--danger') }
+    ];
+    strip.innerHTML = items.map(it =>
+      `<span class="dv-swatch"><i style="background:${it.val};"></i>${it.label} ${it.val}</span>`
+    ).join('');
+  }
+
+  const leaderPlugin = {
+    id: 'leaderPlugin',
+    afterDatasetsDraw(chart) {
+      const st = chart._leader;
+      const meta = chart.getDatasetMeta(0);
+      const data = chart.data.datasets[0]?.data || [];
+      if (!st || !meta?.data?.length || !data.length) return;
+      const idx = Math.max(0, Math.min(data.length - 1, st.idx));
+      const pt = meta.data[idx];
+      if (!pt) return;
+
+      const { ctx, chartArea, width, height } = chart;
+      const px = pt.x;
+      const py = pt.y;
+      ctx.save();
+
+      ctx.beginPath();
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = st.color;
+      ctx.lineWidth = 1;
+      ctx.moveTo(px, py);
+      ctx.lineTo(px, chartArea.bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.fillStyle = st.color;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      const label = String(data[idx]) + (st.suffix || '');
+      ctx.font = '700 10.5px Inter, sans-serif';
+      const w = Math.max(24, Math.ceil(ctx.measureText(label).width + 11));
+      const h = 18;
+      const bx = Math.max(2, Math.min(width - w - 2, px - w / 2));
+      let by = py - h - 8;
+      if (by < 2) by = Math.min(height - h - 2, py + 8);
+
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') ctx.roundRect(bx, by, w, h, 999);
+      else ctx.rect(bx, by, w, h);
+      ctx.fillStyle = st.color;
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, bx + w / 2, by + h / 2 + 0.5);
+      ctx.restore();
+    }
+  };
+
+  function buildSpark(id, data, colorVar, suffix = '') {
+    const canvas = document.getElementById(id);
+    if (!canvas || typeof Chart === 'undefined') return;
+    const color = cssVar(colorVar);
+    if (sparkCharts[id]) sparkCharts[id].destroy();
+
+    const chart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: data.map((_, i) => i),
+        datasets: [{
+          data,
+          borderColor: color,
+          backgroundColor: hexToRgba(color, 0.14),
+          borderWidth: 2,
+          fill: true,
+          tension: 0.35,
+          pointRadius: 0,
+          pointHitRadius: 12
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 180 },
+        layout: { padding: { top: 24, right: 12, bottom: 6, left: 8 } },
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
+        scales: { x: { display: false }, y: { display: false, min: 0, max: Math.max(...data, 1) * 1.15 } }
+      },
+      plugins: [leaderPlugin]
+    });
+    chart._leader = { idx: data.length - 1, color, suffix };
+    sparkCharts[id] = chart;
+
+    if (canvas.dataset.bound !== '1') {
+      canvas.dataset.bound = '1';
+      const pick = (clientX) => {
+        const c = sparkCharts[id];
+        if (!c) return;
+        const rect = canvas.getBoundingClientRect();
+        const lx = clientX - rect.left;
+        const pts = c.getDatasetMeta(0)?.data || [];
+        let best = 0, dist = Infinity;
+        pts.forEach((p, i) => {
+          const d = Math.abs(p.x - lx);
+          if (d < dist) { dist = d; best = i; }
+        });
+        c._leader.idx = best;
+        c.update('none');
+      };
+      canvas.addEventListener('pointermove', e => pick(e.clientX));
+      canvas.addEventListener('pointerdown', e => pick(e.clientX));
+      canvas.addEventListener('pointerleave', () => {
+        const c = sparkCharts[id];
+        if (!c) return;
+        c._leader.idx = c.data.datasets[0].data.length - 1;
+        c.update('none');
+      });
+    }
+  }
+
+  function renderFlowChart() {
+    const canvas = document.getElementById('flowCanvas');
+    if (!canvas || typeof Chart === 'undefined') return;
+    const primary = cssVar('--primary');
+    const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+    const gridColor = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.06)';
+    const tickColor = cssVar('--muted');
+
+    const series = TF_DATA[activeTf] || TF_DATA['1D'];
+    const first = series.data[0] || 0;
+    const last = series.data[series.data.length - 1] || 0;
+    const diff = last - first;
+    const pct = first > 0 ? ((diff / first) * 100).toFixed(2) : '0.00';
+    document.getElementById('flowVal').textContent = String(last);
+    document.getElementById('flowDelta').textContent = (diff >= 0 ? 'Up +' : 'Down ') + diff + ' (' + pct + '%)';
+
+    if (flowChart) flowChart.destroy();
+    flowChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: series.labels,
+        datasets: [{
+          label: 'Patients',
+          data: series.data,
+          borderColor: primary,
+          backgroundColor: hexToRgba(primary, 0.12),
+          borderWidth: 2.5,
+          fill: true,
+          tension: 0.35,
+          pointRadius: 4,
+          pointBackgroundColor: primary,
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 1.5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            displayColors: false,
+            backgroundColor: '#111827',
+            borderColor: '#475569',
+            borderWidth: 1,
+            padding: 8,
+            cornerRadius: 8,
+            callbacks: { label: (ctx) => ctx.parsed.y + ' Patients' }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
+          y: { beginAtZero: true, grid: { color: gridColor }, ticks: { precision: 0, color: tickColor, font: { size: 11 } } }
+        }
+      }
+    });
+  }
+
+  function renderAllVisuals() {
+    renderSwatches();
+    buildSpark('sparkPatients', [5, 7, 8, 9, 10, 11, 12], '--kpi-1');
+    buildSpark('sparkSessions', [2, 4, 3, 5, 4, 2, 3], '--kpi-2');
+    buildSpark('sparkActive',   [4, 4, 5, 6, 6, 7, 7], '--kpi-3');
+    buildSpark('sparkRecovery', [20, 25, 30, 33, 38, 40, 42], '--kpi-4', '%');
+    renderFlowChart();
+  }
+
+  document.querySelectorAll('[data-set-palette]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.getAttribute('data-set-palette');
+      document.documentElement.setAttribute('data-palette', p);
+      document.querySelectorAll('[data-set-palette]').forEach(b => b.classList.toggle('active', b === btn));
+      renderAllVisuals();
+    });
+  });
+
+  document.querySelectorAll('.dv-tf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTf = btn.getAttribute('data-tf');
+      document.querySelectorAll('.dv-tf-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderFlowChart();
+    });
+  });
+
+  const themeBtn = document.getElementById('btnThemeToggle');
+  themeBtn.addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-bs-theme', next);
+    themeBtn.innerHTML = `<i class="bi ${next === 'dark' ? 'bi-sun' : 'bi-moon-stars'}" aria-hidden="true"></i>`;
+    renderAllVisuals();
+  });
+
+  const wrapper = document.getElementById('dvWrapper');
+  document.getElementById('btnToggleSidebar').addEventListener('click', () => {
+    if (window.innerWidth < 992) wrapper.classList.toggle('mobile-open');
+    else wrapper.classList.toggle('sidebar-collapsed');
+  });
+  document.getElementById('dvSidebarBackdrop').addEventListener('click', () => {
+    wrapper.classList.remove('mobile-open');
+  });
+
+  renderAllVisuals();
+</script>
+</body>
+</html>

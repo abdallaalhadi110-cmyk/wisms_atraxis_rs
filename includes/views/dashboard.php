@@ -3,7 +3,7 @@
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
           <div>
             <div style="font-size:12px;font-weight:600;color:var(--dv-muted);" id="dashboardDateLabel">Today</div>
-            <h1 style="font-size:24px;font-weight:800;margin:2px 0 0;">Good morning, Dr. Layan</h1>
+            <h1 style="font-size:24px;font-weight:800;margin:2px 0 0;">Good morning, <?php echo htmlspecialchars((string)($authUser['full_name'] ?? 'Admin'), ENT_QUOTES, 'UTF-8'); ?></h1>
           </div>
           <div class="d-flex gap-2">
             <button type="button" class="btn-outline-dv" onclick="openNewPatientModal()">+ Admission (+1)</button>
@@ -82,16 +82,16 @@
                   <span style="font-size:11px;font-weight:700;color:var(--dv-pink);">3 Active</span>
                 </div>
                 <div class="dv-staff-item">
-                  <div class="dv-avatar">LA</div>
+                  <div class="dv-avatar">AD</div>
                   <div>
-                    <div style="font-size:13px;font-weight:700;">Dr. Layan Ahmed</div>
+                    <div style="font-size:13px;font-weight:700;">Admin</div>
                   </div>
                   <span class="dv-status-dot dot-online" title="Online"></span>
                 </div>
                 <div class="dv-staff-item">
-                  <div class="dv-avatar" style="background:var(--dv-grad-2);">OH</div>
+                  <div class="dv-avatar" style="background:var(--dv-grad-2);">DA</div>
                   <div>
-                    <div style="font-size:13px;font-weight:700;">Dr. Omar Hassan</div>
+                    <div style="font-size:13px;font-weight:700;">Dr. Andi</div>
                   </div>
                   <span class="dv-status-dot dot-online" title="Online"></span>
                 </div>
@@ -110,7 +110,9 @@
                   <button type="button" class="btn-outline-dv" onclick="openNewPatientModal()">Add Patient</button>
                   <button type="button" class="btn-outline-dv" onclick="openAppointmentModal()">Book Appt</button>
                   <button type="button" class="btn-outline-dv" onclick="openTreatmentModal()">New Plan</button>
+                  <?php if (isAdminUser($authUser ?? null)): ?>
                   <button type="button" class="btn-outline-dv" onclick="exportReport()">Export CSV</button>
+                  <?php endif; ?>
                 </div>
               </div>
             </div>
@@ -136,13 +138,10 @@
                 </div>
               </div>
               <div class="table-responsive">
-                <table class="table dv-table">
+                <table class="table dv-table dv-clean-table">
                   <thead>
                     <tr>
                       <th>Patient</th>
-                      <th>Program</th>
-                      <th>Risk Level</th>
-                      <th>Last Visit</th>
                       <th>Status</th>
                       <th class="text-end">Action</th>
                     </tr>
